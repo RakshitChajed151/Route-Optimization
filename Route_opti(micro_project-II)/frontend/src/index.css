@@ -1,0 +1,174 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    background-image:
+      radial-gradient(900px 400px at 100% -10%, rgba(20, 184, 166, 0.08), transparent 60%),
+      radial-gradient(700px 360px at 0% 110%, rgba(14, 165, 233, 0.07), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(20, 184, 166, 0.25);
+  }
+
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible {
+    outline: 2px solid #14b8a6;
+    outline-offset: 2px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* Custom subtle scrollbars for step logs and queue panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.graph-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.optimal-edge-flow {
+  stroke-dasharray: 9 5;
+  animation: dash-flow 0.85s linear infinite;
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-enter {
+  animation: view-in 0.35s ease-out both;
+}
+
+/* Modern card styling for all panels */
+main .rounded-xl.border,
+main .rounded-2xl.border {
+  border-radius: 1rem;
+  border-color: rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.92);
+  border-top: 3px solid #14b8a6;
+  box-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+main .rounded-xl.border:hover,
+main .rounded-2xl.border:hover {
+  box-shadow: 0 14px 30px -10px rgba(13, 148, 136, 0.3);
+}
+
+/* A transformed ancestor breaks Leaflet tile positioning */
+main .rounded-xl.border:has(.leaflet-container),
+main .rounded-2xl.border:has(.leaflet-container) {
+  transform: none !important;
+}
+
+main select {
+  border-radius: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  background: #f8fafc;
+}
+
+main button.bg-slate-900,
+main button.bg-teal-600,
+main button.bg-teal-700 {
+  background-image: linear-gradient(135deg, #0d9488, #0284c7);
+  box-shadow: 0 6px 16px -6px rgba(2, 132, 199, 0.55);
+}
+
+header.sticky {
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg, #14b8a6, #0ea5e9, #6366f1) 1;
+}
+
+header.sticky h2 {
+  background: linear-gradient(90deg, #0f766e, #0369a1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+aside {
+  background-image: linear-gradient(180deg, #0b1221 0%, #0f2a3d 100%) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-enter,
+  .graph-pulse-ring,
+  .optimal-edge-flow {
+    animation: none;
+  }
+}
+
+.leaflet-container {
+  font-family: "Inter", sans-serif;
+  background-color: #e2e8f0;
+}

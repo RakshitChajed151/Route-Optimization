@@ -1,0 +1,1012 @@
+{
+  "metadata": {
+    "dataset_name": "Bangalore Major BMTC Hub & Corridor Network",
+    "version": "1.0.0",
+    "city": "Bengaluru (Bangalore), Karnataka, India",
+    "graph_type": "weighted_undirected",
+    "distance_unit": "km",
+    "distance_method": "Haversine great-circle distance (km) computed dynamically from stop WGS84 coordinates (earth radius = 6371.0 km)",
+    "provenance_policy": "Verified corridors correspond to consecutive major hubs along documented BMTC routes (e.g., 335E, 305D, 356C, 365, 201R, 401K, 248, 252, 276, 500A, V-500D, 500CA, 600F, 375D, 215, 94E, 141K, 166, KIA-7A). Simulated entries represent synthetic test nodes/edges used exclusively to demonstrate isolated/unreachable subgraphs and are strictly tagged as 'simulated_sample'.",
+    "limitations": [
+      "Major-hub abstraction: Edges connect primary BMTC TTMCs, interchanges, and transit hubs; intermediate local bus stops along each route are omitted.",
+      "Undirected approximation: Real BMTC routes occasionally feature one-way loops or peak-hour directional diversions; this model treats inter-hub connections as bidirectional.",
+      "Geographical Haversine weights: Edge weights measure straight-line geographical distance (km) between coordinates rather than road-network odometer distance or schedule travel time.",
+      "Static topology: No time-of-day frequency, transfer wait time, or bus fare constraints are applied, per pure BFS (min edges) and Dijkstra (min distance) specification.",
+      "Simulated unreachable cluster: Two outstation test stops (BID_SIM and RAM_SIM) form a disconnected simulated component so unreachable-destination handling can be demonstrated safely without disconnecting real Bangalore hubs."
+    ]
+  },
+  "stops": [
+    {
+      "id": "KBS",
+      "name": "Kempegowda Bus Station (Majestic)",
+      "short_name": "Majestic",
+      "lat": 12.9772,
+      "lon": 77.5723,
+      "zone": "Central",
+      "hub_type": "Major TTMC / Central Terminal",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Primary central BMTC bus terminal adjacent to KSR Bengaluru Railway Station."
+    },
+    {
+      "id": "KRM",
+      "name": "KR Market (Kalasipalya)",
+      "short_name": "KR Market",
+      "lat": 12.9656,
+      "lon": 77.5762,
+      "zone": "Central",
+      "hub_type": "Major Market Hub",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Historic south-central market and major BMTC origin hub for South & West routes."
+    },
+    {
+      "id": "CORP",
+      "name": "Corporation Circle (NR Square)",
+      "short_name": "Corporation",
+      "lat": 12.9679,
+      "lon": 77.5894,
+      "zone": "Central",
+      "hub_type": "Transit Junction",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Key central junction linking Majestic/KR Market to East and South corridors."
+    },
+    {
+      "id": "SHIV",
+      "name": "Shivajinagar Bus Station",
+      "short_name": "Shivajinagar",
+      "lat": 12.9857,
+      "lon": 77.6057,
+      "zone": "Central",
+      "hub_type": "Major TTMC",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Major east-central BMTC terminal serving East, North, and South-East Bangalore."
+    },
+    {
+      "id": "MGR",
+      "name": "MG Road (Mayo Hall)",
+      "short_name": "MG Road",
+      "lat": 12.9748,
+      "lon": 77.6094,
+      "zone": "Central",
+      "hub_type": "Commercial Hub",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Central CBD transit point serving 305D, 141K, and KIA-7A airport routes."
+    },
+    {
+      "id": "RICH",
+      "name": "Richmond Circle",
+      "short_name": "Richmond Circle",
+      "lat": 12.9628,
+      "lon": 77.5976,
+      "zone": "Central",
+      "hub_type": "Transit Junction",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Connector hub along Old Airport Road / Shantinagar / Shivajinagar links."
+    },
+    {
+      "id": "SHAN",
+      "name": "Shantinagar TTMC",
+      "short_name": "Shantinagar",
+      "lat": 12.9567,
+      "lon": 77.5997,
+      "zone": "Central",
+      "hub_type": "TTMC",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Major Traffic and Transit Management Centre for Hosur Road & Bannerghatta Road corridors."
+    },
+    {
+      "id": "HAL",
+      "name": "Halasuru (Ulsoor)",
+      "short_name": "Halasuru",
+      "lat": 12.9778,
+      "lon": 77.6246,
+      "zone": "East",
+      "hub_type": "Transit Junction",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Old Madras Road / Ulsoor hub on Route 305D."
+    },
+    {
+      "id": "IND",
+      "name": "Indiranagar (CMH / 100ft Rd)",
+      "short_name": "Indiranagar",
+      "lat": 12.9719,
+      "lon": 77.6412,
+      "zone": "East",
+      "hub_type": "Major Hub",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "East Bangalore transit junction linking Old Madras Road and Inner Ring Road."
+    },
+    {
+      "id": "DOM",
+      "name": "Domlur TTMC",
+      "short_name": "Domlur",
+      "lat": 12.9609,
+      "lon": 77.6387,
+      "zone": "East",
+      "hub_type": "TTMC",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Old Airport Road & Inner Ring Road TTMC linking Indiranagar, Koramangala, and Marathahalli."
+    },
+    {
+      "id": "KOR",
+      "name": "Koramangala TTMC (Sony World)",
+      "short_name": "Koramangala",
+      "lat": 12.9357,
+      "lon": 77.6241,
+      "zone": "South-East",
+      "hub_type": "TTMC",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Major South-East commercial and tech feeder TTMC."
+    },
+    {
+      "id": "MAD",
+      "name": "Madiwala (St. John's)",
+      "short_name": "Madiwala",
+      "lat": 12.9239,
+      "lon": 77.6208,
+      "zone": "South-East",
+      "hub_type": "Transit Junction",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Busy Hosur Road junction linking Shantinagar and Koramangala to Central Silk Board."
+    },
+    {
+      "id": "SILK",
+      "name": "Central Silk Board",
+      "short_name": "Silk Board",
+      "lat": 12.9168,
+      "lon": 77.6211,
+      "zone": "South-East",
+      "hub_type": "ORR Mega Interchange",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Busiest South-East Outer Ring Road & Hosur Road interchange."
+    },
+    {
+      "id": "BTM",
+      "name": "BTM Layout (Udupi Garden)",
+      "short_name": "BTM Layout",
+      "lat": 12.914,
+      "lon": 77.6102,
+      "zone": "South",
+      "hub_type": "ORR Corridor Stop",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "High-frequency Outer Ring Road corridor stop between Jayadeva and Silk Board."
+    },
+    {
+      "id": "JYD",
+      "name": "Jayadeva Hospital",
+      "short_name": "Jayadeva",
+      "lat": 12.917,
+      "lon": 77.5996,
+      "zone": "South",
+      "hub_type": "Major Interchange",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Intersection of Bannerghatta Road and Outer Ring Road South."
+    },
+    {
+      "id": "JYN",
+      "name": "Jayanagar 4th Block TTMC",
+      "short_name": "Jayanagar",
+      "lat": 12.9278,
+      "lon": 77.5885,
+      "zone": "South",
+      "hub_type": "TTMC",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Major South Bangalore TTMC serving 215, 500A, 500CA, and 600F."
+    },
+    {
+      "id": "BSK",
+      "name": "Banashankari TTMC",
+      "short_name": "Banashankari",
+      "lat": 12.934,
+      "lon": 77.5518,
+      "zone": "South",
+      "hub_type": "TTMC",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Major South-West BMTC hub & ORR southern anchor."
+    },
+    {
+      "id": "BGNP",
+      "name": "Bannerghatta National Park",
+      "short_name": "Bannerghatta",
+      "lat": 12.8133,
+      "lon": 77.579,
+      "zone": "South",
+      "hub_type": "Southern Terminal",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Southern terminal for BMTC Routes 365 and G-4."
+    },
+    {
+      "id": "BOM",
+      "name": "Bommanahalli",
+      "short_name": "Bommanahalli",
+      "lat": 12.8978,
+      "lon": 77.6194,
+      "zone": "South-East",
+      "hub_type": "Hosur Rd Junction",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Hosur Road transit stop between Silk Board and Electronic City."
+    },
+    {
+      "id": "ECITY",
+      "name": "Electronic City (Phase 1)",
+      "short_name": "Electronic City",
+      "lat": 12.85,
+      "lon": 77.67,
+      "zone": "South-East",
+      "hub_type": "Tech Corridor Terminal",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Major IT hub terminal served by 356C and 600F."
+    },
+    {
+      "id": "HSR",
+      "name": "HSR Layout (BDA Complex)",
+      "short_name": "HSR Layout",
+      "lat": 12.9116,
+      "lon": 77.6388,
+      "zone": "South-East",
+      "hub_type": "Major Hub",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Outer Ring Road & KIA-7A terminal area."
+    },
+    {
+      "id": "AGAR",
+      "name": "Agara Junction",
+      "short_name": "Agara",
+      "lat": 12.9244,
+      "lon": 77.6497,
+      "zone": "South-East",
+      "hub_type": "ORR Corridor Stop",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Key ORR junction between HSR Layout and Bellandur."
+    },
+    {
+      "id": "BELL",
+      "name": "Bellandur",
+      "short_name": "Bellandur",
+      "lat": 12.9243,
+      "lon": 77.6722,
+      "zone": "East",
+      "hub_type": "ORR Tech Hub",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Major ORR tech park corridor stop (Ecospace/Bellandur)."
+    },
+    {
+      "id": "MAR",
+      "name": "Marathahalli Bridge",
+      "short_name": "Marathahalli",
+      "lat": 12.9562,
+      "lon": 77.7019,
+      "zone": "East",
+      "hub_type": "ORR Mega Interchange",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Intersection of Outer Ring Road and Old Airport Road / Whitefield corridor."
+    },
+    {
+      "id": "KUND",
+      "name": "Kundalahalli Gate",
+      "short_name": "Kundalahalli",
+      "lat": 12.9558,
+      "lon": 77.7134,
+      "zone": "East",
+      "hub_type": "IT Corridor Stop",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Key Whitefield corridor stop on 335E and 500CA."
+    },
+    {
+      "id": "WFD",
+      "name": "Whitefield TTMC (Vydehi)",
+      "short_name": "Whitefield TTMC",
+      "lat": 12.9698,
+      "lon": 77.7499,
+      "zone": "East",
+      "hub_type": "TTMC",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Eastern TTMC serving Whitefield and Varthur Road."
+    },
+    {
+      "id": "ITPL",
+      "name": "ITPL (Whitefield Tech Park)",
+      "short_name": "ITPL",
+      "lat": 12.9847,
+      "lon": 77.7262,
+      "zone": "East",
+      "hub_type": "Tech Terminal",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "International Tech Park Bangalore terminal for 500CA, 305D, and 335E."
+    },
+    {
+      "id": "TIN",
+      "name": "Tin Factory (KR Puram)",
+      "short_name": "Tin Factory",
+      "lat": 12.9966,
+      "lon": 77.6697,
+      "zone": "East",
+      "hub_type": "ORR Mega Interchange",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Major north-east interchange joining Old Madras Road and Outer Ring Road."
+    },
+    {
+      "id": "NAG",
+      "name": "Nagavara (Manyata Tech Park)",
+      "short_name": "Nagavara",
+      "lat": 13.0406,
+      "lon": 77.6149,
+      "zone": "North",
+      "hub_type": "ORR Tech Hub",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Northern ORR hub adjacent to Manyata Tech Park."
+    },
+    {
+      "id": "HEB",
+      "name": "Hebbal Bridge",
+      "short_name": "Hebbal",
+      "lat": 13.0382,
+      "lon": 77.5919,
+      "zone": "North",
+      "hub_type": "North Mega Interchange",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Northern junction of Bellary Road (NH 44) and Outer Ring Road."
+    },
+    {
+      "id": "MEK",
+      "name": "Mekhri Circle",
+      "short_name": "Mekhri Circle",
+      "lat": 13.0144,
+      "lon": 77.5853,
+      "zone": "North",
+      "hub_type": "Transit Junction",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Bellary Road junction connecting Hebbal, Shivajinagar, and Yeshwanthpur."
+    },
+    {
+      "id": "MALL",
+      "name": "Malleshwaram Circle",
+      "short_name": "Malleshwaram",
+      "lat": 13.0071,
+      "lon": 77.5683,
+      "zone": "North-West",
+      "hub_type": "Major Hub",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "North-West residential & transit hub on Routes 252 and 276."
+    },
+    {
+      "id": "YPR",
+      "name": "Yeshwanthpur TTMC",
+      "short_name": "Yeshwanthpur",
+      "lat": 13.0301,
+      "lon": 77.5405,
+      "zone": "North-West",
+      "hub_type": "TTMC",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "North-West TTMC integrated with Railway & Green Line Metro."
+    },
+    {
+      "id": "PNY",
+      "name": "Peenya 2nd Stage",
+      "short_name": "Peenya",
+      "lat": 13.0282,
+      "lon": 77.5132,
+      "zone": "North-West",
+      "hub_type": "Industrial Hub",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Major industrial corridor hub served by Routes 248 and 252."
+    },
+    {
+      "id": "RAJ",
+      "name": "Rajajinagar (Navarang)",
+      "short_name": "Rajajinagar",
+      "lat": 12.9882,
+      "lon": 77.5548,
+      "zone": "West",
+      "hub_type": "Major Hub",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Western corridor stop on Route 401K."
+    },
+    {
+      "id": "VIJ",
+      "name": "Vijayanagar TTMC",
+      "short_name": "Vijayanagar",
+      "lat": 12.9716,
+      "lon": 77.5322,
+      "zone": "West",
+      "hub_type": "TTMC",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "West Bangalore TTMC along Chord Road & Route 401K / 248."
+    },
+    {
+      "id": "SAT",
+      "name": "Mysore Road Satellite Bus Stand",
+      "short_name": "Satellite Stand",
+      "lat": 12.9572,
+      "lon": 77.5513,
+      "zone": "West",
+      "hub_type": "Major Bus Terminal",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Mysore Road intercity & intracity transit hub."
+    },
+    {
+      "id": "KEN",
+      "name": "Kengeri TTMC",
+      "short_name": "Kengeri",
+      "lat": 12.923,
+      "lon": 77.4843,
+      "zone": "South-West",
+      "hub_type": "TTMC",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "South-Western BMTC terminal along Mysore Road & Route 401K / 375D."
+    },
+    {
+      "id": "YEL",
+      "name": "Yelahanka Old Town",
+      "short_name": "Yelahanka",
+      "lat": 13.1007,
+      "lon": 77.5963,
+      "zone": "North",
+      "hub_type": "Northern Hub",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Northern terminal for 401K and Bellary Road services."
+    },
+    {
+      "id": "KIA",
+      "name": "Kempegowda International Airport",
+      "short_name": "BLR Airport",
+      "lat": 13.1979,
+      "lon": 77.7063,
+      "zone": "Airport",
+      "hub_type": "Airport Terminal",
+      "data_category": "verified_bmtc_corridor",
+      "notes": "Vayu Vajra airport terminal served by KIA-7A and KIA series."
+    },
+    {
+      "id": "BID_SIM",
+      "name": "Bidadi Test Depot [Simulated Isolated]",
+      "short_name": "Bidadi [Sim]",
+      "lat": 12.7985,
+      "lon": 77.386,
+      "zone": "Simulated Outstation",
+      "hub_type": "Simulated Test Node",
+      "data_category": "simulated_sample",
+      "notes": "Simulated isolated stop (not connected to main BMTC graph) provided strictly to test unreachable-destination behavior."
+    },
+    {
+      "id": "RAM_SIM",
+      "name": "Ramanagara Outpost [Simulated Isolated]",
+      "short_name": "Ramanagara [Sim]",
+      "lat": 12.7209,
+      "lon": 77.2814,
+      "zone": "Simulated Outstation",
+      "hub_type": "Simulated Test Node",
+      "data_category": "simulated_sample",
+      "notes": "Simulated isolated stop paired with BID_SIM to form a separate disconnected test component."
+    }
+  ],
+  "edges": [
+    {
+      "source": "KBS",
+      "target": "CORP",
+      "bmtc_routes": ["335E", "305D", "356C", "365"],
+      "corridor": "Central Civic Spine",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on BMTC Routes 335E, 305D, 356C, and 365."
+    },
+    {
+      "source": "KBS",
+      "target": "KRM",
+      "bmtc_routes": ["215", "248"],
+      "corridor": "Majestic - KR Market Link",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified inner-city connector linking Majestic and KR Market hubs."
+    },
+    {
+      "source": "KBS",
+      "target": "SHIV",
+      "bmtc_routes": ["290E", "Central Feeder"],
+      "corridor": "CBD Central Link",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified central shuttle corridor connecting Majestic and Shivajinagar via Vidhana Soudha."
+    },
+    {
+      "source": "KBS",
+      "target": "MALL",
+      "bmtc_routes": ["252", "276"],
+      "corridor": "North-West Radial",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on BMTC Routes 252 and 276."
+    },
+    {
+      "source": "KBS",
+      "target": "RAJ",
+      "bmtc_routes": ["80", "252A"],
+      "corridor": "West Chord Corridor",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified radial link between Majestic and Rajajinagar."
+    },
+    {
+      "source": "KBS",
+      "target": "SAT",
+      "bmtc_routes": ["225C", "226"],
+      "corridor": "Mysore Road Radial",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified Mysore Road trunk segment from Majestic to Satellite Bus Stand."
+    },
+    {
+      "source": "KRM",
+      "target": "CORP",
+      "bmtc_routes": ["365", "215"],
+      "corridor": "Central Market Ring",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified short central link between KR Market and Corporation Circle."
+    },
+    {
+      "source": "KRM",
+      "target": "JYN",
+      "bmtc_routes": ["215", "215C"],
+      "corridor": "South Radial via Basavanagudi",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Route 215 via National College / South End Circle."
+    },
+    {
+      "source": "KRM",
+      "target": "BSK",
+      "bmtc_routes": ["12", "210"],
+      "corridor": "Basavanagudi - Banashankari Corridor",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified direct South-West corridor connecting KR Market and Banashankari TTMC."
+    },
+    {
+      "source": "KRM",
+      "target": "SAT",
+      "bmtc_routes": ["248"],
+      "corridor": "Mysore Road Tollgate Corridor",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified segment on Route 248 via Sirsi Circle and Mysore Road Tollgate."
+    },
+    {
+      "source": "SAT",
+      "target": "VIJ",
+      "bmtc_routes": ["248"],
+      "corridor": "West Attiguppe Link",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified segment on Route 248 connecting Mysore Road corridor to Vijayanagar."
+    },
+    {
+      "source": "SAT",
+      "target": "KEN",
+      "bmtc_routes": ["225C", "226"],
+      "corridor": "Mysore Road Trunk",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified Mysore Road arterial corridor to Kengeri TTMC."
+    },
+    {
+      "source": "VIJ",
+      "target": "RAJ",
+      "bmtc_routes": ["401K"],
+      "corridor": "Chord Road West",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on BMTC Route 401K."
+    },
+    {
+      "source": "VIJ",
+      "target": "PNY",
+      "bmtc_routes": ["248"],
+      "corridor": "West Industrial Corridor",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Route 248 via Kamakshipalya and Sunkadakatte."
+    },
+    {
+      "source": "VIJ",
+      "target": "KEN",
+      "bmtc_routes": ["401K"],
+      "corridor": "Nagarbhavi - Kengeri Link",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on BMTC Route 401K via Nagarbhavi Circle."
+    },
+    {
+      "source": "RAJ",
+      "target": "YPR",
+      "bmtc_routes": ["401K"],
+      "corridor": "Chord Road North",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on BMTC Route 401K."
+    },
+    {
+      "source": "MALL",
+      "target": "YPR",
+      "bmtc_routes": ["252", "276"],
+      "corridor": "North-West Arterial",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Routes 252 and 276."
+    },
+    {
+      "source": "YPR",
+      "target": "PNY",
+      "bmtc_routes": ["252"],
+      "corridor": "Tumakuru Road Corridor",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified segment on Route 252 via Goraguntepalya and Jalahalli Cross."
+    },
+    {
+      "source": "YPR",
+      "target": "MEK",
+      "bmtc_routes": ["94E", "94"],
+      "corridor": "IISc - Mekhri Link",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified segment on Route 94 / 94E via Tata Institute (IISc)."
+    },
+    {
+      "source": "YPR",
+      "target": "YEL",
+      "bmtc_routes": ["401K"],
+      "corridor": "BEL Road - Vidyaranyapura Corridor",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Route 401K via Mathikere and BEL Circle."
+    },
+    {
+      "source": "YPR",
+      "target": "HEB",
+      "bmtc_routes": ["500", "401B"],
+      "corridor": "Outer Ring Road North-West",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified Outer Ring Road northern arc via BEL Circle."
+    },
+    {
+      "source": "HEB",
+      "target": "YEL",
+      "bmtc_routes": ["284", "KIA-9"],
+      "corridor": "Bellary Road North",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified NH-44 Bellary Road arterial segment."
+    },
+    {
+      "source": "YEL",
+      "target": "KIA",
+      "bmtc_routes": ["298M", "KIA-9"],
+      "corridor": "Airport Approach NH-44",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified airport approach via Yelahanka and Trumpet Flyover."
+    },
+    {
+      "source": "HEB",
+      "target": "KIA",
+      "bmtc_routes": ["KIA-7A"],
+      "corridor": "Vayu Vajra Non-Stop Airport Leg",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified direct express hub leg on Vayu Vajra Route KIA-7A (Hebbal to KIA Terminals)."
+    },
+    {
+      "source": "HEB",
+      "target": "MEK",
+      "bmtc_routes": ["KIA-7A"],
+      "corridor": "Bellary Road Central",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Vayu Vajra Route KIA-7A."
+    },
+    {
+      "source": "MEK",
+      "target": "SHIV",
+      "bmtc_routes": ["KIA-7A", "94E"],
+      "corridor": "Jayamahal - Cantonment Corridor",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Routes KIA-7A and 94E."
+    },
+    {
+      "source": "HEB",
+      "target": "NAG",
+      "bmtc_routes": ["V-500D", "500A"],
+      "corridor": "Outer Ring Road North",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified ORR consecutive hub segment on Routes V-500D and 500A."
+    },
+    {
+      "source": "NAG",
+      "target": "TIN",
+      "bmtc_routes": ["V-500D", "500A"],
+      "corridor": "Outer Ring Road North-East",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified ORR consecutive hub segment via Kalyana Nagar and Kasturi Nagar."
+    },
+    {
+      "source": "SHIV",
+      "target": "MGR",
+      "bmtc_routes": ["KIA-7A", "141K", "166"],
+      "corridor": "CBD Commercial Core",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Routes KIA-7A, 141K, and 166."
+    },
+    {
+      "source": "SHIV",
+      "target": "IND",
+      "bmtc_routes": ["314", "304"],
+      "corridor": "East Radial via CMH Road",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified east-bound radial connecting Shivajinagar and Indiranagar."
+    },
+    {
+      "source": "SHIV",
+      "target": "RICH",
+      "bmtc_routes": ["166"],
+      "corridor": "CBD - Richmond Road Link",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified segment on Route 166 via Anil Kumble Circle."
+    },
+    {
+      "source": "CORP",
+      "target": "MGR",
+      "bmtc_routes": ["305D"],
+      "corridor": "Kasturba - MG Road Link",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Route 305D."
+    },
+    {
+      "source": "CORP",
+      "target": "RICH",
+      "bmtc_routes": ["335E"],
+      "corridor": "Old Airport Rd Start",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Route 335E."
+    },
+    {
+      "source": "CORP",
+      "target": "SHAN",
+      "bmtc_routes": ["356C", "365"],
+      "corridor": "Central South Feeder",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Routes 356C and 365."
+    },
+    {
+      "source": "RICH",
+      "target": "SHAN",
+      "bmtc_routes": ["166"],
+      "corridor": "Richmond - Shantinagar Link",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Route 166."
+    },
+    {
+      "source": "RICH",
+      "target": "DOM",
+      "bmtc_routes": ["335E"],
+      "corridor": "Old Airport Road West",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Route 335E."
+    },
+    {
+      "source": "MGR",
+      "target": "HAL",
+      "bmtc_routes": ["305D"],
+      "corridor": "Trinity - Ulsoor Corridor",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Route 305D via Trinity Circle."
+    },
+    {
+      "source": "MGR",
+      "target": "DOM",
+      "bmtc_routes": ["KIA-7A"],
+      "corridor": "Inner CBD - Domlur Link",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Route KIA-7A."
+    },
+    {
+      "source": "HAL",
+      "target": "IND",
+      "bmtc_routes": ["305D"],
+      "corridor": "Old Madras Road West",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Route 305D."
+    },
+    {
+      "source": "IND",
+      "target": "DOM",
+      "bmtc_routes": ["201R"],
+      "corridor": "100ft Road Indiranagar - Domlur",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Route 201R."
+    },
+    {
+      "source": "IND",
+      "target": "TIN",
+      "bmtc_routes": ["305D"],
+      "corridor": "Old Madras Road East",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Route 305D via NGEF."
+    },
+    {
+      "source": "DOM",
+      "target": "KOR",
+      "bmtc_routes": ["KIA-7A", "201R"],
+      "corridor": "Inner Ring Road",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Routes KIA-7A and 201R."
+    },
+    {
+      "source": "DOM",
+      "target": "MAR",
+      "bmtc_routes": ["335E"],
+      "corridor": "Old Airport Road East",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Route 335E via HAL Main Gate."
+    },
+    {
+      "source": "SHAN",
+      "target": "MAD",
+      "bmtc_routes": ["356C", "166"],
+      "corridor": "Hosur Road Inner",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Routes 356C and 166 via Dairy Circle / Forum."
+    },
+    {
+      "source": "SHAN",
+      "target": "JYD",
+      "bmtc_routes": ["365"],
+      "corridor": "Bannerghatta Road North",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Route 365 via NIMHANS."
+    },
+    {
+      "source": "KOR",
+      "target": "MAD",
+      "bmtc_routes": ["201R", "166"],
+      "corridor": "Koramangala - Madiwala Link",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Routes 201R and 166."
+    },
+    {
+      "source": "KOR",
+      "target": "HSR",
+      "bmtc_routes": ["KIA-7A"],
+      "corridor": "Koramangala 1st Block - HSR",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Route KIA-7A via Jakkasandra."
+    },
+    {
+      "source": "MAD",
+      "target": "SILK",
+      "bmtc_routes": ["356C", "201R"],
+      "corridor": "Hosur Road - Silk Board Approach",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Routes 356C and 201R."
+    },
+    {
+      "source": "BSK",
+      "target": "JYN",
+      "bmtc_routes": ["500A", "500CA", "600F"],
+      "corridor": "South ORR Anchor",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment via Sangam Circle / Jayanagar 5th Block."
+    },
+    {
+      "source": "BSK",
+      "target": "KEN",
+      "bmtc_routes": ["375D"],
+      "corridor": "Uttarahalli - Kengeri Link",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Route 375D via Uttarahalli."
+    },
+    {
+      "source": "JYN",
+      "target": "JYD",
+      "bmtc_routes": ["500A", "500CA", "600F"],
+      "corridor": "Marenahalli - Ragigudda Corridor",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Routes 500A, 500CA, and 600F."
+    },
+    {
+      "source": "JYD",
+      "target": "BTM",
+      "bmtc_routes": ["500A", "500CA", "600F"],
+      "corridor": "Outer Ring Road South",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Routes 500A, 500CA, and 600F."
+    },
+    {
+      "source": "JYD",
+      "target": "BGNP",
+      "bmtc_routes": ["365"],
+      "corridor": "Bannerghatta Road South",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Route 365 via Bilekahalli, Arekere, and Gottigere."
+    },
+    {
+      "source": "BTM",
+      "target": "SILK",
+      "bmtc_routes": ["500A", "500CA", "600F"],
+      "corridor": "Outer Ring Road South-East",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Routes 500A, 500CA, and 600F."
+    },
+    {
+      "source": "SILK",
+      "target": "HSR",
+      "bmtc_routes": ["V-500D", "500A", "500CA"],
+      "corridor": "Outer Ring Road Tech Arc",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified ORR consecutive hub segment on 500 series."
+    },
+    {
+      "source": "SILK",
+      "target": "BOM",
+      "bmtc_routes": ["356C", "600F"],
+      "corridor": "Hosur Road South",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Routes 356C and 600F."
+    },
+    {
+      "source": "BOM",
+      "target": "ECITY",
+      "bmtc_routes": ["356C", "600F"],
+      "corridor": "Electronic City Elevated Expressway",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Routes 356C and 600F."
+    },
+    {
+      "source": "HSR",
+      "target": "AGAR",
+      "bmtc_routes": ["V-500D", "500A", "500CA"],
+      "corridor": "Outer Ring Road Tech Arc",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified ORR consecutive hub segment on 500 series."
+    },
+    {
+      "source": "AGAR",
+      "target": "BELL",
+      "bmtc_routes": ["V-500D", "500A", "500CA"],
+      "corridor": "Outer Ring Road Tech Arc",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified ORR consecutive hub segment via Iblur on 500 series."
+    },
+    {
+      "source": "BELL",
+      "target": "MAR",
+      "bmtc_routes": ["V-500D", "500A", "500CA"],
+      "corridor": "Outer Ring Road Tech Arc",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified ORR consecutive hub segment via Ecospace/Kadabisanahalli on 500 series."
+    },
+    {
+      "source": "MAR",
+      "target": "TIN",
+      "bmtc_routes": ["V-500D", "500A"],
+      "corridor": "Outer Ring Road East",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified ORR consecutive hub segment via Doddanekkundi on V-500D and 500A."
+    },
+    {
+      "source": "MAR",
+      "target": "KUND",
+      "bmtc_routes": ["335E", "500CA"],
+      "corridor": "ITPL Main Road West",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Routes 335E and 500CA."
+    },
+    {
+      "source": "KUND",
+      "target": "WFD",
+      "bmtc_routes": ["500CA"],
+      "corridor": "ITPL Main Road East",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Route 500CA via Graphite India."
+    },
+    {
+      "source": "WFD",
+      "target": "ITPL",
+      "bmtc_routes": ["500CA", "305D"],
+      "corridor": "Whitefield Tech Loop",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Routes 500CA and 305D."
+    },
+    {
+      "source": "TIN",
+      "target": "ITPL",
+      "bmtc_routes": ["305D"],
+      "corridor": "Hoodi - Whitefield Corridor",
+      "data_category": "verified_bmtc_corridor",
+      "provenance_note": "Verified consecutive hub segment on Route 305D via Mahadevapura and Hoodi."
+    },
+    {
+      "source": "BID_SIM",
+      "target": "RAM_SIM",
+      "bmtc_routes": ["SIMULATED-TEST"],
+      "corridor": "Simulated Outstation Test Cluster",
+      "data_category": "simulated_sample",
+      "provenance_note": "Simulated disconnected component created solely to verify unreachable-destination handling and provenance separation."
+    }
+  ]
+}

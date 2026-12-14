@@ -1,0 +1,10 @@
+{
+  "name": "bangalore-bus-route-optimizer-backend",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node run_backend.cjs main.py",
+    "start": "node run_backend.cjs main.py",
+    "test": "node run_backend.cjs -m unittest discover -s tests -v"
+  }
+}
